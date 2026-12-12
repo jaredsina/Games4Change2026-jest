@@ -11,6 +11,8 @@ public class movement : MonoBehaviour
     private Vector3 moveInput;
     private float moveSpeed = 10f;
     public InputActionReference ma;
+ 
+   
     private void Awake()
     {
         rb=GetComponent<Rigidbody>();
@@ -18,10 +20,12 @@ public class movement : MonoBehaviour
     private void OnEnable()
     {
         ma.action.Enable();
+    
     }
     private void OnDisable() 
     {
         ma.action.Disable();
+     
     }
     void Start()
     {
@@ -32,9 +36,10 @@ public class movement : MonoBehaviour
     void Update()
     {
         moveInput=ma.action.ReadValue<Vector2>();
+        
     }
     private void FixedUpdate() {
-        rb.linearVelocity= new Vector3(moveInput.x * moveSpeed ,rb.linearVelocity.y, moveInput.z * moveSpeed);
+        rb.linearVelocity= new Vector3(moveInput.x * moveSpeed ,rb.linearVelocity.y, moveInput.y * moveSpeed);
         
     }
 }
